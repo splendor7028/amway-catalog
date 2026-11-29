@@ -1,18 +1,126 @@
-// node src/build.js  →  hub/ 와 카테고리별 폴더를 다시 만듭니다
-const fs=require('fs'),path=require('path'),R=path.join(__dirname,'..'),S=__dirname;
-const cfg=JSON.parse(fs.readFileSync(path.join(S,'config.json')));
-const data={};cfg.categories.forEach(c=>data[c.id]=JSON.parse(fs.readFileSync(path.join(S,'data',c.id+'.json'))));
-const all=cfg.categories.flatMap(c=>data[c.id].products.map(p=>({id:p.id,name:p.name,brand:p.brand,code:p.code,sku:p.sku,desc:p.desc,sub:p.sub,cat:c.id})));
-const css=fs.readFileSync(path.join(S,'style.css'),'utf8'),js=fs.readFileSync(path.join(S,'app.js'),'utf8');
-const page=(title,desc,color,payload)=>`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>${title}</title><meta name="description" content="${desc}"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta name="theme-color" content="#f3f0e8">
+// node src/build.js  →  hub/ 와 카테고리별 폴더를 다시 만듭니다.
+// 모든 화면을 미리 HTML로 만들어 두기 때문에 네이버·구글 로봇이 내용을 그대로 읽을 수 있습니다.
+const fs = require('fs'), path = require('path');
+const R = path.join(__dirname, '..'), S = __dirname;
+const cfg = JSON.parse(fs.readFileSync(path.join(S, 'config.json')));
+const data = {};
+cfg.categories.forEach(c => data[c.id] = JSON.parse(fs.readFileSync(path.join(S, 'data', c.id + '.json'))));
+const css = fs.readFileSync(path.join(S, 'style.css'), 'utf8'), js = fs.readFileSync(path.join(S, 'app.js'), 'utf8');
+const ver = require('crypto').createHash('md5').update(css + js).digest('hex').slice(0, 8);
+const today = new Date().toISOString().slice(0, 10);
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const won = n => n ? n.toLocaleString('ko-KR') + '원' : '';
+const BOTTLE = '<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="38" y="18" width="44" height="12" rx="3" fill="currentColor" opacity=".35"/><rect x="32" y="30" width="56" height="74" rx="8" fill="currentColor" opacity=".18"/><rect x="38" y="52" width="44" height="26" rx="2" fill="currentColor" opacity=".3"/></svg>';
+const pic = (p, eager) => p.image ? `<img src="/${esc(p.image)}" alt="${esc(p.name)} 제품 사진"${eager ? '' : ' loading="lazy"'} width="720" height="720">` : BOTTLE;
+const FABS = `<div class="fabs"><a class="fab buy" href="${esc(cfg.orderUrl)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>주문하기</a><a class="fab" href="${esc(cfg.chatUrl)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.3 4.6 6.7l-1 3.6c-.1.4.3.7.6.5l4.3-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>주문 문의</a></div><div class="toast" role="status" aria-live="polite"></div>`;
+const codes = p => `<div class="codes"><span>${esc(p.code)}</span>${p.sku ? `<span>${esc(p.sku)}</span>` : ''}${p.options ? `<i>옵션 ${p.options.length}개</i>` : p.size ? `<i>${esc(p.size)}</i>` : ''}</div>`;
+const priceRow = p => `${p.price ? `<b>${won(p.price)}</b>` : '<b class="ask">가격은 문의해 주세요</b>'}<button class="copy" type="button" data-code="${esc(p.code)}">코드 복사</button>`;
+const clip = (s, n) => s.length > n ? s.slice(0, n - 1) + '…' : s;
+
+function page({ title, desc, url, image, color, verify, ld, body, extraHead = '' }) {
+  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${esc(url)}">
+<meta name="robots" content="index,follow">
+${verify ? `<meta name="naver-site-verification" content="${esc(verify)}">` : ''}
+<meta property="og:type" content="website"><meta property="og:site_name" content="암웨이 제품 안내">
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${esc(url)}">${image ? `<meta property="og:image" content="${esc(image)}">` : ''}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3f0e8">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='${encodeURIComponent(color)}'/><text x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'>A</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"></head><body><div id="app"></div>
-<script>window.CATALOG=${JSON.stringify(payload)}</script><script src="app.js"></script></body></html>`;
-const out=(dir,html)=>{const d=path.join(R,dir);fs.mkdirSync(d,{recursive:true});fs.writeFileSync(path.join(d,'index.html'),html);fs.writeFileSync(path.join(d,'style.css'),css);fs.writeFileSync(path.join(d,'app.js'),js);const im=path.join(S,'img',dir);if(fs.existsSync(im)){fs.rmSync(path.join(d,'img'),{recursive:true,force:true});fs.cpSync(im,path.join(d,'img'),{recursive:true})}};
-const base={orderUrl:cfg.orderUrl,chatUrl:cfg.chatUrl,hubUrl:cfg.hubUrl,categories:cfg.categories};
-out('hub',page('암웨이 제품 안내','카테고리별 암웨이 제품을 코드와 가격까지 한 번에','#1d2a22',{...base,mode:'hub',all}));
-cfg.categories.forEach(c=>out(c.id,page(`${c.name} · 암웨이 제품 안내`,`${c.brands} 제품 안내`,c.color,{...base,mode:c.id,data:data[c.id]})));
-console.log('built: hub,',cfg.categories.map(c=>c.id).join(', '));
+<link rel="stylesheet" href="/style.css?v=${ver}">${extraHead}
+${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}
+</head><body>${body}${FABS}<script src="/app.js?v=${ver}" defer></script></body></html>`;
+}
+
+function writeSite(dir, files, siteUrl) {
+  const d = path.join(R, dir);
+  fs.rmSync(path.join(d, 'p'), { recursive: true, force: true });
+  fs.mkdirSync(d, { recursive: true });
+  for (const [rel, html] of Object.entries(files)) { const f = path.join(d, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html); }
+  fs.writeFileSync(path.join(d, 'style.css'), css);
+  fs.writeFileSync(path.join(d, 'app.js'), js);
+  const im = path.join(S, 'img', dir);
+  fs.rmSync(path.join(d, 'img'), { recursive: true, force: true });
+  if (fs.existsSync(im)) fs.cpSync(im, path.join(d, 'img'), { recursive: true });
+  // 검색엔진용 파일
+  const urls = Object.keys(files).filter(f => f.endsWith('index.html')).map(f => siteUrl + '/' + f.replace(/index\.html$/, ''));
+  fs.writeFileSync(path.join(d, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${esc(u)}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+  fs.writeFileSync(path.join(d, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`);
+  fs.writeFileSync(path.join(d, 'vercel.json'), JSON.stringify({ cleanUrls: true, trailingSlash: true, headers: [{ source: '/img/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800' }] }] }, null, 2));
+  return urls.length;
+}
+
+const V = cfg.naverVerification || {};
+const hubTop = `<div class="top"><b>AMWAY 제품 안내</b><span class="r">${cfg.categories.length} CATEGORIES</span></div>`;
+
+// ---------- 허브 ----------
+{
+  const cats = `<ul class="cats">${cfg.categories.map(c => `<li><a href="${esc(c.url)}/" style="--dot:${c.color}"><i></i><div><strong>${esc(c.name)}</strong><small>${esc(c.brands)}</small></div><em>${data[c.id].products.length} →</em></a></li>`).join('')}</ul>`;
+  const hub = {
+    cats: Object.fromEntries(cfg.categories.map(c => [c.id, { name: c.name, url: c.url }])),
+    all: cfg.categories.flatMap(c => data[c.id].products.map(p => ({ id: p.id, name: p.name, code: p.code, cat: c.id, q: [p.name, p.code, p.sku, p.desc, p.sub, ...(p.options || []).map(o => o.code)].join(' ').toLowerCase() })))
+  };
+  const total = hub.all.length;
+  const body = `<div class="wrap">${hubTop}<main class="hub"><h1>필요한 제품을<br>코드까지 한 번에</h1><p class="lead">카테고리를 고르거나 제품명·코드로 찾아보세요. 전체 ${total}개 제품.</p>
+<input id="q" class="search" type="search" placeholder="제품명 또는 2696 같은 코드" aria-label="제품 검색" autocomplete="off">
+<div id="out">${cats}</div></main></div><script>window.HUB=${JSON.stringify(hub).replace(/</g, '\\u003c')}</script>`;
+  const n = writeSite('hub', {
+    'index.html': page({
+      title: '암웨이 제품 안내 | 카테고리별 제품 코드·가격', desc: `뉴트리라이트, 아티스트리, 지앤에이치, 이스프링 등 암웨이 제품 ${total}개를 카테고리별로 정리했습니다. 제품명이나 코드로 찾고 가격을 확인하세요.`,
+      url: cfg.hubUrl + '/', color: '#1d2a22', verify: V.hub, body,
+      ld: { '@context': 'https://schema.org', '@type': 'WebSite', name: '암웨이 제품 안내', url: cfg.hubUrl + '/' }
+    })
+  }, cfg.hubUrl);
+  console.log('hub', n, 'pages');
+}
+
+// ---------- 카테고리 ----------
+for (const c of cfg.categories) {
+  const D = data[c.id], files = {};
+  const style = `<style>:root{--c:${c.color};--ct:${c.tint}}</style>`;
+  const abs = p => p.image ? `${c.url}/${p.image}` : '';
+  const tabs = `<nav class="tabs" aria-label="카테고리">${cfg.categories.map(o => `<a href="${esc(o.url)}/"${o.id === c.id ? ' aria-current="page"' : ''}>${esc(o.name)}</a>`).join('')}</nav>`;
+  const head = `<header class="sticky"><div class="top"><b>AMWAY 제품 안내</b><a class="r" href="${esc(cfg.hubUrl)}/">← 전체 카테고리</a></div>${tabs}</header>`;
+
+  // 목록
+  const cards = D.products.map((p, i) => `<a class="item" href="/p/${encodeURIComponent(p.id)}/" data-sub="${esc(p.sub)}" data-q="${esc([p.name, p.code, p.sku, p.desc, p.sub, ...(p.options || []).map(o => o.code)].join(' ').toLowerCase())}"><div class="ph">${pic(p, i < 4)}</div><div><p class="d">${esc(p.desc)}</p><h3>${esc(p.name)}</h3>${codes(p)}<div class="row2">${priceRow(p)}</div></div></a>`).join('');
+  files['index.html'] = page({
+    title: `${c.name} 제품 목록 | ${c.brands.split(' · ')[0]} 코드·가격 안내`,
+    desc: `${c.brands} 등 ${c.name} ${D.products.length}개 제품의 코드와 가격을 한 번에 확인하세요.`,
+    url: c.url + '/', image: abs(D.products[0]), color: c.color, verify: V[c.id], extraHead: style,
+    ld: { '@context': 'https://schema.org', '@type': 'ItemList', name: c.name, itemListElement: D.products.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${c.url}/p/${p.id}/`, name: p.name })) },
+    body: `<div class="wrap">${head}<div class="intro"><h1>${esc(c.name)}</h1><p>${esc(c.brands)} · ${D.products.length}개</p><input id="q" class="search" type="search" placeholder="제품명 또는 코드 검색" aria-label="제품 검색" autocomplete="off"></div>
+<div class="chips" role="group" aria-label="세부 분류">${['전체', ...D.subs].map((s, i) => `<button type="button" aria-pressed="${i === 0}" data-sub="${esc(s)}">${esc(s)}</button>`).join('')}</div>
+<div class="list" id="list">${cards}<p class="empty" id="empty" hidden>찾는 제품이 없어요. 주문 문의로 물어보세요.</p></div></div>`
+  });
+
+  // 상세
+  for (const p of D.products) {
+    const secs = (p.sections || []).map(x => `${x.title ? `<h2>${esc(x.title)}</h2>` : ''}${x.items.length ? `<ul>${x.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` : ''}`).join('');
+    const opts = p.options ? `<h2>옵션별 코드·가격</h2><table class="opts"><tbody>${p.options.map(o => `<tr><td><span class="oc">${esc(o.code)}</span>${o.label || o.size ? `<small>${esc([o.label, o.size].filter(Boolean).join(' · '))}</small>` : ''}</td><td>${won(o.price)}</td><td><button class="copy" type="button" data-code="${esc(o.code)}">코드 복사</button></td></tr>`).join('')}</tbody></table>` : '';
+    const url = `${c.url}/p/${p.id}/`;
+    const desc = clip(`${p.name}(${p.code})${p.desc ? ' - ' + p.desc : ''}. 소비자가 ${won(p.price)}${p.size ? ', ' + p.size : ''}. 제품 코드와 가격을 확인하고 바로 주문 문의하세요.`, 155);
+    files[`p/${p.id}/index.html`] = page({
+      title: `${p.name} ${p.code} 가격 | ${c.name}`, desc, url, image: abs(p), color: c.color, verify: V[c.id], extraHead: style,
+      ld: {
+        '@context': 'https://schema.org', '@type': 'Product', name: p.name, sku: p.code, mpn: p.sku, category: `${c.name} > ${p.sub}`,
+        ...(p.desc ? { description: p.desc } : {}), ...(p.image ? { image: abs(p) } : {}),
+        offers: { '@type': 'Offer', priceCurrency: 'KRW', price: p.price, url }
+      },
+      body: `<div class="wrap"><header class="sticky"><div class="top"><b>AMWAY 제품 안내</b><a class="r" href="/">← ${esc(c.name)}</a></div></header>
+<main class="dt"><div class="hero">${pic(p, true)}</div><div class="body">
+<nav class="crumb" aria-label="위치"><a href="${esc(cfg.hubUrl)}/">전체</a> › <a href="/">${esc(c.name)}</a> › ${esc(p.sub)}</nav>
+<p class="d">${esc(p.desc)}</p><h1>${esc(p.name)}</h1>${codes(p)}
+<div class="price">${priceRow(p)}</div>${p.options ? `<p class="note">옵션 ${p.options.length}개 · 아래에서 코드를 확인하세요</p>` : ''}
+${opts}${secs}
+<p class="src">카탈로그 2026 가을호(VOL.75) 기준 소비자가입니다. 가격과 구성은 바뀔 수 있으니 주문 전에 확인해 주세요.</p></div></main></div>`
+    });
+  }
+  const n = writeSite(c.id, files, c.url);
+  console.log(c.id, n, 'pages');
+}

@@ -95,3 +95,7 @@ header.sticky .top{padding-top:14px}
 .opts td:last-child{text-align:right;width:1%}
 .oc{font:500 14px "IBM Plex Mono",monospace;color:var(--c)}
 .opts small{display:block;color:var(--soft);font-size:12.5px}
+.item[hidden],.empty[hidden]{display:none}
+.crumb{font-size:12.5px;color:var(--soft);margin-bottom:10px}
+.crumb a{color:var(--soft);text-decoration:none}.crumb a:hover{color:var(--c)}
+.src{margin-top:32px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--soft)}

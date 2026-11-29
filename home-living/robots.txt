@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://amway-catalog-home-living.vercel.app/sitemap.xml

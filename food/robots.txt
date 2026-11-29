@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://amway-catalog-food.vercel.app/sitemap.xml
