@@ -72,7 +72,7 @@ const hubTop = `<div class="top"><b>AMWAY 제품 안내</b><span class="r">${cfg
   const n = writeSite('hub', {
     'index.html': page({
       title: '암웨이 제품 안내 | 카테고리별 제품 코드·가격', desc: `뉴트리라이트, 아티스트리, 지앤에이치, 이스프링 등 암웨이 제품 ${total}개를 카테고리별로 정리했습니다. 제품명이나 코드로 찾고 가격을 확인하세요.`,
-      url: cfg.hubUrl + '/', image: cfg.hubUrl + '/img/og.jpg', color: '#1d2a22', verify: V.hub, body,
+      url: cfg.hubUrl + '/', image: cfg.hubUrl + '/img/og-a.jpg', color: '#1d2a22', verify: V.hub, body,
       ld: { '@context': 'https://schema.org', '@type': 'WebSite', name: '암웨이 제품 안내', url: cfg.hubUrl + '/' }
     })
   }, cfg.hubUrl);

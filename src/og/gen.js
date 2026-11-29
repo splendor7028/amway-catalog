@@ -1,5 +1,5 @@
 // 카톡·SNS 공유 미리보기 사진(1200×630)을 만듭니다.  node src/og/gen.js
-// - 허브: B안(카테고리 사진 띠)  → src/img/hub/og.jpg
+// - 허브: A안(안내서형)  → src/img/hub/og-a.jpg
 // - 제품: C안(제품 한 개 + 코드·가격) → src/img/<카테고리>/og/<id>.jpg
 // Playwright(크로미움)가 필요합니다.
 const fs = require('fs'), path = require('path');
@@ -31,12 +31,16 @@ h1{font-size:${size}px;letter-spacing:-.03em;line-height:1.16;margin-top:8px;tex
 const HUB_PICK = { nutrition: '2696', beauty: '2668', 'personal-care': '3540', 'home-care': '1252', 'home-living': '1739', food: '5138' };
 function hubHtml(total) {
   return `<!doctype html><meta charset="utf-8">${FONT}<style>
-*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;overflow:hidden;font-family:"IBM Plex Sans KR";background:#1d2a22;display:grid;grid-template-rows:1fr 168px}
-.row{display:grid;grid-template-columns:repeat(6,1fr)}.row div{display:grid;grid-template-rows:1fr auto;background:var(--t);min-height:0}.row span{display:grid;place-items:center;padding:24px 14px 8px;min-height:0}.row img{max-width:100%;max-height:300px;mix-blend-mode:multiply}
-.row b{display:block;background:var(--d);color:#fff;text-align:center;font-size:23px;padding:11px 0}
-.band{display:flex;align-items:center;justify-content:space-between;padding:0 64px;color:#f3f0e8}.band h1{font-size:52px;letter-spacing:-.02em}.band p{font:500 22px "IBM Plex Mono";color:#b9c2ba;text-align:right;line-height:1.5}
-</style><div class="row">${cfg.categories.map(c => `<div style="--t:${c.tint};--d:${c.color}"><span><img src="${img(c.id, HUB_PICK[c.id] + '.jpg')}"></span><b>${esc(c.name)}</b></div>`).join('')}</div>
-<div class="band"><h1>암웨이 제품 안내</h1><p>${total}개 제품<br>코드 · 가격 · 주문 문의</p></div>`;
+*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;overflow:hidden;font-family:"IBM Plex Sans KR";color:#1d2a22;word-break:keep-all;background:#f3f0e8;padding:64px 72px;display:grid;grid-template-columns:1fr 432px;grid-template-rows:auto 1fr;gap:0 40px}
+.top{grid-column:1/-1;display:flex;justify-content:space-between;border-bottom:3px solid #1d2a22;padding-bottom:14px;font-weight:700;font-size:22px}.top span{font:500 20px "IBM Plex Mono";color:#59665d}
+.l{align-self:center}h1{font-size:76px;line-height:1.12;letter-spacing:-.03em}
+p{font-size:28px;color:#59665d;margin-top:22px}
+ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:34px;font-size:24px;font-weight:500}li::before{content:"";display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--d);margin-right:9px;vertical-align:2px}
+.g{display:grid;grid-template-columns:repeat(3,136px);grid-auto-rows:136px;gap:12px;align-self:center}.g div{background:#fff;display:grid;place-items:center;border:1px solid #cfc9ba;overflow:hidden}.g img{max-width:118px;max-height:118px}
+</style><div class="top">AMWAY 제품 안내<span>${total} PRODUCTS</span></div>
+<div class="l"><h1>필요한 제품을<br>코드까지 한 번에</h1><p>제품명·코드로 찾고, 가격 보고, 바로 주문 문의</p>
+<ul>${cfg.categories.map(c => `<li style="--d:${c.color}">${esc(c.name)}</li>`).join('')}</ul></div>
+<div class="g">${cfg.categories.map(c => `<div><img src="${img(c.id, HUB_PICK[c.id] + '.jpg')}"></div>`).join('')}</div>`;
 }
 
 (async () => {
@@ -54,6 +58,6 @@ function hubHtml(total) {
   }
   fs.mkdirSync(path.join(S, 'img', 'hub'), { recursive: true });
   await pg.setContent(hubHtml(total), { waitUntil: 'networkidle' });
-  await pg.screenshot({ path: path.join(S, 'img', 'hub', 'og.jpg'), type: 'jpeg', quality: 85 });
+  await pg.screenshot({ path: path.join(S, 'img', 'hub', 'og-a.jpg'), type: 'jpeg', quality: 85 });
   await b.close();
 })();
