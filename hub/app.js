@@ -3,14 +3,14 @@ const C=window.CATALOG, $=s=>document.querySelector(s), root=$('#app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const won=n=>n?n.toLocaleString('ko-KR')+'원':'';
 const BOTTLE='<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="38" y="18" width="44" height="12" rx="3" fill="currentColor" opacity=".35"/><rect x="32" y="30" width="56" height="74" rx="8" fill="currentColor" opacity=".18"/><rect x="38" y="52" width="44" height="26" rx="2" fill="currentColor" opacity=".3"/></svg>';
-const pic=p=>p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">`:BOTTLE;
+const pic=p=>p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" onerror="this.replaceWith(document.createRange().createContextualFragment(window.BOTTLE))">`:BOTTLE;window.BOTTLE=BOTTLE;
 const fabs=`<div class="fabs"><a class="fab buy" href="${esc(C.orderUrl)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>주문하기</a><a class="fab" href="${esc(C.chatUrl)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.3 4.6 6.7l-1 3.6c-.1.4.3.7.6.5l4.3-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>주문 문의</a></div><div class="toast" role="status" aria-live="polite"></div>`;
 const match=(p,q)=>[p.name,p.brand,p.code,p.sku,p.desc,p.sub].join(' ').toLowerCase().includes(q);
 function toast(t){const el=$('.toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),1600)}
 document.addEventListener('click',e=>{const b=e.target.closest('.copy');if(!b)return;e.preventDefault();
   const v=b.dataset.code;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).catch(()=>{const t=document.createElement('textarea');t.value=v;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()})
   .finally(()=>{b.classList.add('done');b.textContent='복사됨';toast(`코드 ${v} 복사됨`);setTimeout(()=>{b.classList.remove('done');b.textContent='코드 복사'},1500)})});
-const codes=p=>p.code?`<div class="codes"><span>${esc(p.code)}</span>${p.sku?`<span>${esc(p.sku)}</span>`:''}${p.size?`<i>${esc(p.size)}</i>`:''}</div>`:(p.size?`<div class="codes"><i>${esc(p.size)}</i></div>`:'');
+const codes=p=>p.code?`<div class="codes"><span>${esc(p.code)}</span>${p.sku?`<span>${esc(p.sku)}</span>`:''}${p.options?`<i>옵션 ${p.options.length}개</i>`:p.size?`<i>${esc(p.size)}</i>`:''}</div>`:(p.size?`<div class="codes"><i>${esc(p.size)}</i></div>`:'');
 const priceRow=(p,big)=>`${p.price?`<b>${won(p.price)}</b>`:'<b class="ask">가격은 문의해 주세요</b>'}${p.code?`<button class="copy" data-code="${esc(p.code)}">코드 복사</button>`:''}`;
 
 if(C.mode==='hub'){
@@ -34,13 +34,12 @@ function render(){
   scrollTo(0,0);
   if(p){
     document.title=`${p.name} · ${cat.name}`;
-    const list=(t,a)=>a&&a.length?`<h2>${t}</h2><ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
-    const info=p.info?`<h2>제품 정보</h2><dl>${Object.entries(p.info).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`:'';
+    const secs=(p.sections||[]).map(x=>`${x.title?`<h2>${esc(x.title)}</h2>`:''}${x.items.length?`<ul>${x.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:''}`).join('');
+    const opts=p.options?`<h2>옵션별 코드·가격</h2><table class="opts"><tbody>${p.options.map(o=>`<tr><td><span class="oc">${esc(o.code)}</span>${o.label||o.size?`<small>${esc([o.label,o.size].filter(Boolean).join(' · '))}</small>`:''}</td><td>${won(o.price)}</td><td><button class="copy" data-code="${esc(o.code)}">코드 복사</button></td></tr>`).join('')}</tbody></table>`:'';
     root.innerHTML=`<div class="wrap"><header class="sticky"><div class="top"><b>AMWAY 제품 안내</b><a class="r" href="./" data-nav>← ${esc(cat.name)}</a></div></header>
     <main class="dt"><div class="hero">${pic(p)}</div><div class="body"><p class="d">${esc(p.desc)}</p><h1>${esc(p.name)}</h1>${codes(p)}
-    <div class="price">${priceRow(p)}</div>${p.badge?`<span class="badge">${esc(p.badge)}</span>`:''}
-    ${list('이런 분께',p.for)}${list('주요 원료',p.ingredients)}${info}
-    ${!p.price?'<p class="note">가격·코드는 주문 문의로 안내해 드려요.</p>':''}</div></main></div>${fabs}`;
+    <div class="price">${priceRow(p)}</div>${p.options?`<p class="note">옵션 ${p.options.length}개 · 아래에서 코드를 확인하세요</p>`:''}
+    ${opts}${secs}</div></main></div>${fabs}`;
     return;
   }
   document.title=`${cat.name} · 암웨이 제품 안내`;

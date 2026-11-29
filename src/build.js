@@ -11,7 +11,7 @@ const page=(title,desc,color,payload)=>`<!doctype html><html lang="ko"><head><me
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"></head><body><div id="app"></div>
 <script>window.CATALOG=${JSON.stringify(payload)}</script><script src="app.js"></script></body></html>`;
-const out=(dir,html)=>{const d=path.join(R,dir);fs.mkdirSync(d,{recursive:true});fs.writeFileSync(path.join(d,'index.html'),html);fs.writeFileSync(path.join(d,'style.css'),css);fs.writeFileSync(path.join(d,'app.js'),js)};
+const out=(dir,html)=>{const d=path.join(R,dir);fs.mkdirSync(d,{recursive:true});fs.writeFileSync(path.join(d,'index.html'),html);fs.writeFileSync(path.join(d,'style.css'),css);fs.writeFileSync(path.join(d,'app.js'),js);const im=path.join(S,'img',dir);if(fs.existsSync(im)){fs.rmSync(path.join(d,'img'),{recursive:true,force:true});fs.cpSync(im,path.join(d,'img'),{recursive:true})}};
 const base={orderUrl:cfg.orderUrl,chatUrl:cfg.chatUrl,hubUrl:cfg.hubUrl,categories:cfg.categories};
 out('hub',page('암웨이 제품 안내','카테고리별 암웨이 제품을 코드와 가격까지 한 번에','#1d2a22',{...base,mode:'hub',all}));
 cfg.categories.forEach(c=>out(c.id,page(`${c.name} · 암웨이 제품 안내`,`${c.brands} 제품 안내`,c.color,{...base,mode:c.id,data:data[c.id]})));
