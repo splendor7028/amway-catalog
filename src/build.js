@@ -92,11 +92,11 @@ for (const c of cfg.categories) {
   files['index.html'] = page({
     title: `${c.name} 제품 목록 | ${c.brands.split(' · ')[0]} 코드·가격 안내`,
     desc: `${c.brands} 등 ${c.name} ${D.products.length}개 제품의 코드와 가격을 한 번에 확인하세요.`,
-    url: c.url + '/', image: abs(D.products[0]), color: c.color, verify: V[c.id], extraHead: style,
+    url: c.url + '/', image: `${c.url}/img/og-cat.jpg`, color: c.color, verify: V[c.id], extraHead: style,
     ld: { '@context': 'https://schema.org', '@type': 'ItemList', name: c.name, itemListElement: D.products.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${c.url}/p/${p.id}/`, name: p.name })) },
     body: `<div class="wrap">${head}<div class="intro"><h1>${esc(c.name)}</h1><p>${esc(c.brands)} · ${D.products.length}개</p><input id="q" class="search" type="search" placeholder="제품명 또는 코드 검색" aria-label="제품 검색" autocomplete="off"></div>
 <div class="chips" role="group" aria-label="세부 분류">${['전체', ...D.subs].map((s, i) => `<button type="button" aria-pressed="${i === 0}" data-sub="${esc(s)}">${esc(s)}</button>`).join('')}</div>
-<div class="list" id="list">${cards}<p class="empty" id="empty" hidden>찾는 제품이 없어요. 주문 문의로 물어보세요.</p></div></div>`
+<div class="list" id="list">${cards}<p class="empty" id="empty" hidden>찾는 제품이 없어요. 비회원 구매(오픈채팅)로 물어보세요.</p></div></div>`
   });
 
   // 상세

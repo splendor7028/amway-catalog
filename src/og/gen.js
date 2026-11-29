@@ -43,6 +43,21 @@ ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px 22px;margin-to
 <div class="g">${cfg.categories.map(c => `<div><img src="${img(c.id, HUB_PICK[c.id] + '.jpg')}"></div>`).join('')}</div>`;
 }
 
+function catHtml(c, ps) {
+  const withImg = ps.filter(p => p.image), subs = [...new Set(withImg.map(p => p.sub))];
+  const pick = []; for (let i = 0; pick.length < 6 && i < withImg.length; i++) for (const s of subs) { const p = withImg.filter(x => x.sub === s)[i]; if (p && pick.length < 6) pick.push(p); }
+  return `<!doctype html><meta charset="utf-8">${FONT}<style>
+*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;overflow:hidden;font-family:"IBM Plex Sans KR";color:#1d2a22;word-break:keep-all;background:#f3f0e8;padding:64px 72px;display:grid;grid-template-columns:1fr 432px;grid-template-rows:auto 1fr;gap:0 40px}
+.top{grid-column:1/-1;display:flex;justify-content:space-between;border-bottom:3px solid #1d2a22;padding-bottom:14px;font-weight:700;font-size:22px}.top span{font:500 20px "IBM Plex Mono";color:${c.color}}
+.l{align-self:center}h1{font-size:84px;line-height:1.1;letter-spacing:-.03em;color:${c.color}}
+p{font-size:30px;color:#59665d;margin-top:20px}
+ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:30px}li{font-size:22px;font-weight:500;border:2px solid ${c.color};color:${c.color};padding:3px 12px}
+.g{display:grid;grid-template-columns:repeat(3,136px);grid-auto-rows:136px;gap:12px;align-self:center}.g div{background:#fff;display:grid;place-items:center;border:1px solid #cfc9ba;overflow:hidden}.g img{max-width:118px;max-height:118px}
+</style><div class="top">AMWAY 제품 안내<span>${ps.length} PRODUCTS</span></div>
+<div class="l"><h1>${esc(c.name)}</h1><p>${esc(c.brands)}</p><ul>${[...new Set(ps.map(p => p.sub))].slice(0, 6).map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>
+<div class="g">${pick.map(p => `<div><img src="${img(c.id, p.image.replace(/^img\//, ''))}"></div>`).join('')}</div>`;
+}
+
 (async () => {
   const b = await chromium.launch(), pg = await b.newPage({ viewport: { width: 1200, height: 630 } });
   let total = 0;
@@ -54,6 +69,8 @@ ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px 22px;margin-to
       await pg.screenshot({ path: path.join(out, p.id + '.jpg'), type: 'jpeg', quality: 82 });
       total++;
     }
+    await pg.setContent(catHtml(c, D.products), { waitUntil: 'networkidle' });
+    await pg.screenshot({ path: path.join(S, 'img', c.id, 'og-cat.jpg'), type: 'jpeg', quality: 85 });
     console.log(c.id, D.products.length);
   }
   fs.mkdirSync(path.join(S, 'img', 'hub'), { recursive: true });

@@ -31,7 +31,7 @@ if(out&&window.HUB){
   const H=window.HUB, q=$('#q'), cats=out.innerHTML;
   const draw=()=>{const k=q.value.trim().toLowerCase();if(!k){out.innerHTML=cats;return}
     const r=H.all.filter(p=>p.q.includes(k));
-    out.innerHTML=r.length?`<ul class="results">${r.map(p=>{const c=H.cats[p.cat];return `<li><a href="${esc(c.url)}/p/${encodeURIComponent(p.id)}/"><span>${esc(p.name)} · ${esc(p.code)}</span><small>${esc(c.name)} →</small></a></li>`}).join('')}</ul>`:`<p class="empty">“${esc(k)}”에 맞는 제품이 없어요. 주문 문의로 물어보세요.</p>`};
+    out.innerHTML=r.length?`<ul class="results">${r.map(p=>{const c=H.cats[p.cat];return `<li><a href="${esc(c.url)}/p/${encodeURIComponent(p.id)}/"><span>${esc(p.name)} · ${esc(p.code)}</span><small>${esc(c.name)} →</small></a></li>`}).join('')}</ul>`:`<p class="empty">“${esc(k)}”에 맞는 제품이 없어요. 비회원 구매(오픈채팅)로 물어보세요.</p>`};
   q.addEventListener('input',draw);
 }
 })();
