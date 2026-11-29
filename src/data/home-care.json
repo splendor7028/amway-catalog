@@ -1,0 +1,7 @@
+{"subs":["다목적","세탁","주방"],
+"products":[
+{"id":"h-loc","name":"다목적 세정제","brand":"L.O.C","sub":"다목적","desc":"한 병으로 집 안 곳곳을 깨끗하게"},
+{"id":"h-sa8","name":"세탁 세제","brand":"SA8","sub":"세탁","desc":"적은 양으로 깨끗한 농축 세제"},
+{"id":"h-softener","name":"섬유 유연제","brand":"SA8","sub":"세탁","desc":"부드럽고 산뜻한 마무리"},
+{"id":"h-dish","name":"주방 세제","brand":"디쉬드랍스","sub":"주방","desc":"기름때를 빠르게 분해"}
+]}

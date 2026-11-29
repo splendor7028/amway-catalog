@@ -1,0 +1,9 @@
+{"subs":["바디","헤어","구강"],
+"products":[
+{"id":"p-bodywash","name":"바디워시","brand":"지앤에이치","sub":"바디","desc":"온 가족이 쓰는 순한 바디워시"},
+{"id":"p-lotion","name":"바디 로션","brand":"지앤에이치","sub":"바디","desc":"샤워 후 촉촉하게 마무리"},
+{"id":"p-shampoo","name":"샴푸","brand":"새티니크","sub":"헤어","desc":"두피와 모발을 건강하게 세정"},
+{"id":"p-cond","name":"컨디셔너","brand":"새티니크","sub":"헤어","desc":"엉킴 없이 부드러운 모발"},
+{"id":"p-toothpaste","name":"멀티액션 치약","brand":"글리스터","sub":"구강","desc":"충치 예방과 상쾌한 입안"},
+{"id":"p-brush","name":"칫솔","brand":"글리스터","sub":"구강","desc":"미세모로 꼼꼼하게"}
+]}
