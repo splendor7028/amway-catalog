@@ -26,7 +26,7 @@ function page({ title, desc, url, image, color, verify, ld, body, extraHead = ''
 <meta name="robots" content="index,follow">
 ${verify ? `<meta name="naver-site-verification" content="${esc(verify)}">` : ''}
 <meta property="og:type" content="website"><meta property="og:site_name" content="암웨이 제품 안내">
-<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${esc(url)}">${image ? `<meta property="og:image" content="${esc(image)}">` : ''}
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${esc(url)}">${image ? `<meta property="og:image" content="${esc(image)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">` : ''}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f3f0e8">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='${encodeURIComponent(color)}'/><text x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'>A</text></svg>">
@@ -72,7 +72,7 @@ const hubTop = `<div class="top"><b>AMWAY 제품 안내</b><span class="r">${cfg
   const n = writeSite('hub', {
     'index.html': page({
       title: '암웨이 제품 안내 | 카테고리별 제품 코드·가격', desc: `뉴트리라이트, 아티스트리, 지앤에이치, 이스프링 등 암웨이 제품 ${total}개를 카테고리별로 정리했습니다. 제품명이나 코드로 찾고 가격을 확인하세요.`,
-      url: cfg.hubUrl + '/', color: '#1d2a22', verify: V.hub, body,
+      url: cfg.hubUrl + '/', image: cfg.hubUrl + '/img/og.jpg', color: '#1d2a22', verify: V.hub, body,
       ld: { '@context': 'https://schema.org', '@type': 'WebSite', name: '암웨이 제품 안내', url: cfg.hubUrl + '/' }
     })
   }, cfg.hubUrl);
@@ -106,7 +106,7 @@ for (const c of cfg.categories) {
     const url = `${c.url}/p/${p.id}/`;
     const desc = clip(`${p.name}(${p.code})${p.desc ? ' - ' + p.desc : ''}. 소비자가 ${won(p.price)}${p.size ? ', ' + p.size : ''}. 제품 코드와 가격을 확인하고 바로 주문 문의하세요.`, 155);
     files[`p/${p.id}/index.html`] = page({
-      title: `${p.name} ${p.code} 가격 | ${c.name}`, desc, url, image: abs(p), color: c.color, verify: V[c.id], extraHead: style,
+      title: `${p.name} ${p.code} 가격 | ${c.name}`, desc, url, image: `${c.url}/img/og/${p.id}.jpg`, color: c.color, verify: V[c.id], extraHead: style,
       ld: {
         '@context': 'https://schema.org', '@type': 'Product', name: p.name, sku: p.code, mpn: p.sku, category: `${c.name} > ${p.sub}`,
         ...(p.desc ? { description: p.desc } : {}), ...(p.image ? { image: abs(p) } : {}),
