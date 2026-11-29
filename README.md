@@ -1,30 +1,28 @@
 # 암웨이 제품 안내 (허브 + 카테고리 6개)
 
-폴더 하나가 Vercel 프로젝트 하나입니다.
+폴더 하나가 Vercel 프로젝트 하나입니다. `main` 브랜치에 푸시하면 7개 사이트가 자동으로 다시 배포됩니다.
 
-| 폴더 | Vercel 프로젝트 이름 |
+| 폴더 | 주소 |
 |---|---|
-| `hub` | amway-catalog-hub |
-| `nutrition` | amway-catalog-nutrition |
-| `beauty` | amway-catalog-beauty |
-| `personal-care` | amway-catalog-personal-care |
-| `home-care` | amway-catalog-home-care |
-| `home-living` | amway-catalog-home-living |
-| `food` | amway-catalog-food |
+| `hub` | https://amway-catalog-hub.vercel.app |
+| `nutrition` | https://amway-catalog-nutrition.vercel.app |
+| `beauty` | https://amway-catalog-beauty.vercel.app |
+| `personal-care` | https://amway-catalog-personal-care.vercel.app |
+| `home-care` | https://amway-catalog-home-care.vercel.app |
+| `home-living` | https://amway-catalog-home-living.vercel.app |
+| `food` | https://amway-catalog-food.vercel.app |
 
-## Vercel 연결 (폴더마다 1번씩, 총 7번)
-1. vercel.com → Add New → Project → `amway-catalog` 레포 Import
-2. Project Name을 위 표의 이름으로 입력
-3. Root Directory → Edit → 해당 폴더 선택
-4. Framework Preset: Other → Deploy
+제품 상세 주소는 `카테고리 주소/p/제품코드/` 입니다. (예: `/p/2696/`)
 
-이름이 이미 사용 중이라 다른 주소가 나오면 `src/config.json`의 url만 고치면 됩니다.
+## 고치는 방법
+위 7개 폴더는 `src/`에서 만들어지는 결과물이라 직접 고치지 않습니다.
 
-## 제품 추가·수정
-1. `src/data/<카테고리>.json`에 제품을 추가 (밸런스 위드인 슬림핏 항목을 복사해서 쓰면 됩니다)
-   - `price`가 없으면 "가격은 문의해 주세요"로 표시
-   - `image`에 공식몰 이미지 주소를 넣으면 사진이 나옵니다
-2. `node src/build.js` 실행 → 7개 폴더가 다시 만들어집니다
-3. 커밋·푸시하면 Vercel이 자동으로 다시 배포합니다
+1. `src/` 안의 파일을 고칩니다.
+   - 제품 정보: `src/data/<카테고리>.json`
+   - 버튼 링크·사이트 주소·네이버 소유 확인 코드: `src/config.json`
+   - 디자인: `src/style.css`, 화면 구성: `src/build.js`
+2. 제품을 추가·수정했다면 `node src/og/gen.js` 로 공유 미리보기 사진을 다시 만듭니다. (Playwright 필요)
+3. `node src/build.js` 로 7개 폴더를 다시 만듭니다. 상세 페이지, sitemap.xml, robots.txt도 함께 만들어집니다.
+4. 커밋하고 푸시하면 Vercel이 자동으로 배포합니다.
 
-주문하기·주문 문의 링크는 `src/config.json`에 있습니다.
+제품 정보와 사진은 암웨이 카탈로그 2026 가을호(VOL.75)에서 가져왔고, 가격은 소비자가 기준입니다.
