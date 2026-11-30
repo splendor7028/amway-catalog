@@ -71,10 +71,11 @@ const hubTop = `<div class="top"><b>AMWAY 제품 안내</b><span class="r">${cfg
   const total = hub.all.length;
   const body = `<div class="wrap">${hubTop}<main class="hub"><h1>필요한 제품을<br>가격까지 한 번에</h1><p class="lead">카테고리를 고르거나 제품명으로 찾아보세요. 전체 ${total}개 제품.</p>
 <input id="q" class="search" type="search" placeholder="제품명으로 검색" aria-label="제품 검색" autocomplete="off">
-<div id="out">${cats}</div></main></div><script>window.HUB=${JSON.stringify(hub).replace(/</g, '\\u003c')}</script>`;
+<div id="out">${cats}</div>
+<p class="about">암웨이 카탈로그(카다로그) 2026 가을호(VOL.75)를 기준으로 뉴트리라이트, 아티스트리, 지앤에이치, 이스프링 등 전 제품의 소비자가를 카테고리별로 정리했습니다. 개인이 운영하는 제품 안내 페이지이며, 가격과 구성은 바뀔 수 있으니 구매 전에 문의해 주세요.</p></main></div><script>window.HUB=${JSON.stringify(hub).replace(/</g, '\\u003c')}</script>`;
   const n = writeSite('hub', {
     'index.html': page({
-      title: '암웨이 제품 안내 | 카테고리별 제품 가격', desc: `뉴트리라이트, 아티스트리, 지앤에이치, 이스프링 등 암웨이 제품 ${total}개를 카테고리별로 정리했습니다. 제품명으로 찾고 가격을 확인하세요.`,
+      title: '암웨이 카탈로그 2026 가을호 | 전 제품 가격 한눈에', desc: `암웨이 카탈로그 2026 가을호 기준 뉴트리라이트, 아티스트리, 지앤에이치, 이스프링 등 ${total}개 제품 가격을 카테고리별로 정리했습니다.`,
       url: cfg.hubUrl + '/', image: cfg.hubUrl + '/img/og-a.jpg', color: '#1d2a22', verify: V.hub, body,
       ld: { '@context': 'https://schema.org', '@type': 'WebSite', name: '암웨이 제품 안내', url: cfg.hubUrl + '/' }
     })
@@ -93,8 +94,8 @@ for (const c of cfg.categories) {
   // 목록
   const cards = D.products.map((p, i) => `<a class="item" href="/p/${encodeURIComponent(p.id)}/" data-sub="${esc(p.sub)}" data-q="${esc([p.name, p.code, p.sku, p.desc, p.sub, ...(p.options || []).map(o => o.code)].join(' ').toLowerCase())}"><div class="ph">${pic(p, i < 4)}</div><div><p class="d">${esc(p.desc)}</p><h3>${esc(p.name)}</h3>${codes(p)}<div class="row2">${priceRow(p, true)}</div></div></a>`).join('');
   files['index.html'] = page({
-    title: `${c.name} 제품 목록 | ${c.brands.split(' · ')[0]} 가격 안내`,
-    desc: `${c.brands} 등 ${c.name} ${D.products.length}개 제품 가격을 한 번에 확인하세요.`,
+    title: `${c.name} 제품 가격 | 암웨이 카탈로그 2026 가을호`,
+    desc: `암웨이 카탈로그 2026 가을호 기준 ${c.brands} 등 ${c.name} ${D.products.length}개 제품 가격을 한 번에 확인하세요.`,
     url: c.url + '/', image: `${c.url}/img/og-cat.jpg`, color: c.color, verify: V[c.id], extraHead: style,
     ld: { '@context': 'https://schema.org', '@type': 'ItemList', name: c.name, itemListElement: D.products.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${c.url}/p/${p.id}/`, name: p.name })) },
     body: `<div class="wrap">${head}<div class="intro"><h1>${esc(c.name)}</h1><p>${esc(c.brands)} · ${D.products.length}개</p><input id="q" class="search" type="search" placeholder="제품명으로 검색" aria-label="제품 검색" autocomplete="off"></div>
