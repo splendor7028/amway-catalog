@@ -62,7 +62,7 @@ const V = cfg.naverVerification || {};
 // 제품 코드별 블로그 글: src/blog.json  { "2696": [{ "title": "...", "url": "https://blog.naver.com/...", "date": "2026.11.30" }] }
 const BLOG = fs.existsSync(path.join(S, 'blog.json')) ? JSON.parse(fs.readFileSync(path.join(S, 'blog.json'))) : {};
 const blogBox = p => { const list = BLOG[p.code] || []; if (!list.length) return '';
-  return `<section class="blog"><h2>이 제품 블로그 후기</h2><ul>${list.map(b => `<li><a href="${esc(b.url)}" target="_blank" rel="noopener"><span class="bt">${esc(b.title)}</span><span class="bm">네이버 블로그${b.date ? ' · ' + esc(b.date) : ''}</span><span class="ba" aria-hidden="true">→</span></a></li>`).join('')}</ul></section>`; };
+  return `<section class="blog"><h2>관련 블로그 글</h2><ul>${list.map(b => `<li><a href="${esc(b.url)}" target="_blank" rel="noopener"><span class="bt">${esc(b.title)}</span><span class="bm">네이버 블로그${b.date ? ' · ' + esc(b.date) : ''}</span><span class="ba" aria-hidden="true">→</span></a></li>`).join('')}</ul></section>`; };
 const hubTop = `<div class="top"><b>AMWAY 제품 안내</b><span class="r">${cfg.categories.length} CATEGORIES</span></div>`;
 
 // ---------- 허브 ----------
