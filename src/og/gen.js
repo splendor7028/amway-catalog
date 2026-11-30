@@ -24,7 +24,6 @@ h1{font-size:${size}px;letter-spacing:-.03em;line-height:1.16;margin-top:8px;tex
 .pr{display:flex;align-items:baseline;gap:16px;font-size:50px;font-weight:700;margin-top:auto;font-variant-numeric:tabular-nums}.pr small{font-size:22px;font-weight:500;color:#59665d}
 </style><div class="ph">${p.image ? `<img src="${img(c.id, p.image.replace(/^img\//, ''))}">` : ''}</div>
 <div class="t"><div class="k">AMWAY 제품 안내<span>${esc(c.name)}</span></div>${p.desc ? `<p class="d">${esc(p.desc)}</p>` : '<p class="d"></p>'}<h1>${esc(p.name)}</h1>
-<div class="codes"><span>${esc(p.code)}</span>${p.sku ? `<span>${esc(p.sku)}</span>` : ''}</div>
 <div class="pr">${won(p.price)}${p.options ? `<small>옵션 ${p.options.length}개</small>` : p.size ? `<small>${esc(p.size)}</small>` : ''}</div></div>`;
 }
 
@@ -38,7 +37,7 @@ p{font-size:28px;color:#59665d;margin-top:22px}
 ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:34px;font-size:24px;font-weight:500}li::before{content:"";display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--d);margin-right:9px;vertical-align:2px}
 .g{display:grid;grid-template-columns:repeat(3,136px);grid-auto-rows:136px;gap:12px;align-self:center}.g div{background:#fff;display:grid;place-items:center;border:1px solid #cfc9ba;overflow:hidden}.g img{max-width:118px;max-height:118px}
 </style><div class="top">AMWAY 제품 안내<span>${total} PRODUCTS</span></div>
-<div class="l"><h1>필요한 제품을<br>코드까지 한 번에</h1><p>제품명·코드로 찾고, 가격 보고, 바로 주문 문의</p>
+<div class="l"><h1>필요한 제품을<br>가격까지 한 번에</h1><p>제품을 찾고, 가격 보고, 바로 구매 문의</p>
 <ul>${cfg.categories.map(c => `<li style="--d:${c.color}">${esc(c.name)}</li>`).join('')}</ul></div>
 <div class="g">${cfg.categories.map(c => `<div><img src="${img(c.id, HUB_PICK[c.id] + '.jpg')}"></div>`).join('')}</div>`;
 }
