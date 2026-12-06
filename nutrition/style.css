@@ -116,3 +116,9 @@ header.sticky .top{padding-top:14px}
 .blog .bm{grid-column:1;font-size:12.5px;color:var(--soft)}
 .blog .ba{grid-row:1/3;grid-column:2;align-self:center;color:var(--c);font-size:18px;transition:transform .2s cubic-bezier(.16,1,.3,1)}
 .blog a:hover .bt{color:var(--c)}.blog a:hover .ba{transform:translateX(3px)}
+
+.ask-btn .kk{width:14px;height:14px;vertical-align:-2px;margin-right:4px}
+.list-src{margin:0 16px;padding-bottom:140px}
+.list{padding-bottom:24px}
+.nf{padding:56px 16px 160px}.nf-code{font:500 14px "IBM Plex Mono",monospace;color:var(--soft)}.nf h1{font-size:28px;letter-spacing:-.02em;margin:6px 0 10px}.nf p{color:var(--soft);max-width:34ch}.nf-btns{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.nf-btns .ask-btn{padding:8px 14px;font-size:14px;display:inline-flex;align-items:center}

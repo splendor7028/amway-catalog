@@ -13,12 +13,12 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const won = n => n ? n.toLocaleString('ko-KR') + '원' : '';
 const BOTTLE = '<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="38" y="18" width="44" height="12" rx="3" fill="currentColor" opacity=".35"/><rect x="32" y="30" width="56" height="74" rx="8" fill="currentColor" opacity=".18"/><rect x="38" y="52" width="44" height="26" rx="2" fill="currentColor" opacity=".3"/></svg>';
 const pic = (p, eager) => p.image ? `<img src="/${esc(p.image)}" alt="${esc(p.name)} 제품 사진"${eager ? '' : ' loading="lazy"'} width="720" height="720">` : BOTTLE;
-const FABS = `<div class="fabs"><a class="fab buy" href="${esc(cfg.orderUrl)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>회원 구매</a><a class="fab" href="${esc(cfg.chatUrl)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.3 4.6 6.7l-1 3.6c-.1.4.3.7.6.5l4.3-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>비회원 구매</a></div><div class="toast" role="status" aria-live="polite"></div>`;
+const FABS = `<div class="fabs"><a class="fab buy" href="${esc(cfg.orderUrl)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>회원 구매</a><a class="fab" href="${esc(cfg.chatUrl)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.3 4.6 6.7l-1 3.6c-.1.4.3.7.6.5l4.3-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>카톡 구매 문의</a></div><div class="toast" role="status" aria-live="polite"></div>`;
 const codes = p => (p.options || p.size) ? `<div class="codes"><i>${p.options ? `옵션 ${p.options.length}개` : esc(p.size)}</i></div>` : '';
 // 카탈로그 문구에 섞인 PV·BV 표기를 지웁니다
 const noPV = t => String(t ?? '').replace(/\s*PV\s*[\d,]+/g, '').replace(/\s*BV\s*[\d,]+/g, '').replace(/\s{2,}/g, ' ').trim();
-const ASK = (big) => `<a class="ask-btn${big ? ' big' : ''}" href="${esc(cfg.chatUrl)}" target="_blank" rel="noopener">구매 문의</a>`;
-const priceRow = (p, inCard) => `${p.price ? `<b>${won(p.price)}</b>` : '<b class="ask">가격은 문의해 주세요</b>'}${inCard ? `<span class="ask-btn" role="link" tabindex="0" data-chat="${esc(cfg.chatUrl)}">구매 문의</span>` : ASK(true)}`;
+const ASK = (big) => `<a class="ask-btn${big ? ' big' : ''}" href="${esc(cfg.chatUrl)}" target="_blank" rel="noopener"><svg class="kk" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.3 4.6 6.7l-1 3.6c-.1.4.3.7.6.5l4.3-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>카톡 문의</a>`;
+const priceRow = (p, inCard) => `${p.price ? `<b>${won(p.price)}</b>` : '<b class="ask">가격은 문의해 주세요</b>'}${inCard ? `<span class="ask-btn" role="link" tabindex="0" data-chat="${esc(cfg.chatUrl)}"><svg class="kk" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.3 4.6 6.7l-1 3.6c-.1.4.3.7.6.5l4.3-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>카톡 문의</span>` : ASK(true)}`;
 const clip = (s, n) => s.length > n ? s.slice(0, n - 1) + '…' : s;
 
 function page({ title, desc, url, image, color, verify, ld, body, extraHead = '' }) {
@@ -40,6 +40,9 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\
 </head><body>${body}${FABS}<script src="/app.js?v=${ver}" defer></script></body></html>`;
 }
 
+const REDIRECTS = { nutrition: Object.fromEntries(['1019','4173','1047'].map(id => [`/p/${id}/`, `${(cfg.categories.find(c => c.id === 'food') || {}).url}/p/${id}/`])) };
+const page404 = (color, home) => page({ title: '찾는 제품이 없어요 | 암웨이 제품 안내', desc: '페이지를 찾을 수 없습니다.', url: home, color,
+  body: `<div class="wrap"><div class="top"><b>AMWAY 제품 안내</b><a class="r" href="${esc(cfg.hubUrl)}/">← 전체 카테고리</a></div><main class="nf"><p class="nf-code">404</p><h1>찾는 제품이 없어요</h1><p>제품이 다른 카테고리로 옮겨졌거나 판매가 끝났을 수 있어요. 전체 제품에서 다시 찾아보거나 카톡으로 물어보세요.</p><div class="nf-btns"><a class="ask-btn big" href="${esc(cfg.hubUrl)}/">전체 제품 보기</a><a class="ask-btn" href="${esc(cfg.chatUrl)}" target="_blank" rel="noopener">카톡 구매 문의</a></div></main></div>` }).replace('<meta name="robots" content="index,follow">', '<meta name="robots" content="noindex">');
 function writeSite(dir, files, siteUrl) {
   const d = path.join(R, dir);
   fs.rmSync(path.join(d, 'p'), { recursive: true, force: true });
@@ -54,7 +57,8 @@ function writeSite(dir, files, siteUrl) {
   const urls = Object.keys(files).filter(f => f.endsWith('index.html')).map(f => siteUrl + '/' + f.replace(/index\.html$/, ''));
   fs.writeFileSync(path.join(d, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${esc(u)}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
   fs.writeFileSync(path.join(d, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`);
-  fs.writeFileSync(path.join(d, 'vercel.json'), JSON.stringify({ cleanUrls: true, trailingSlash: true, headers: [{ source: '/img/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800' }] }] }, null, 2));
+  fs.writeFileSync(path.join(d, '404.html'), page404(dir === 'hub' ? '#1d2a22' : (cfg.categories.find(c => c.id === dir) || {}).color || '#1d2a22', siteUrl + '/'));
+  fs.writeFileSync(path.join(d, 'vercel.json'), JSON.stringify({ cleanUrls: true, trailingSlash: true, redirects: Object.entries(REDIRECTS[dir] || {}).map(([source, destination]) => ({ source, destination, permanent: true })), headers: [{ source: '/img/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800' }] }] }, null, 2));
   return urls.length;
 }
 
@@ -104,7 +108,7 @@ for (const c of cfg.categories) {
     ld: { '@context': 'https://schema.org', '@type': 'ItemList', name: c.name, itemListElement: D.products.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${c.url}/p/${p.id}/`, name: p.name })) },
     body: `<div class="wrap">${head}<div class="intro"><h1>${esc(c.name)}</h1><p>${esc(c.brands)} · ${D.products.length}개</p><input id="q" class="search" type="search" placeholder="제품명으로 검색" aria-label="제품 검색" autocomplete="off"></div>
 <div class="chips" role="group" aria-label="세부 분류">${['전체', ...D.subs].map((s, i) => `<button type="button" aria-pressed="${i === 0}" data-sub="${esc(s)}">${esc(s)}</button>`).join('')}</div>
-<div class="list" id="list">${cards}<p class="empty" id="empty" hidden>찾는 제품이 없어요. 비회원 구매(오픈채팅)로 물어보세요.</p></div></div>`
+<div class="list" id="list">${cards}<p class="empty" id="empty" hidden>찾는 제품이 없어요. 카톡 구매 문의로 물어보세요.</p></div><p class="src list-src">카탈로그 2026 가을호(VOL.75) 기준 소비자가 · 개인 사업자가 운영하는 제품 안내 페이지이며, 암웨이 공식 사이트가 아닙니다.</p></div>`
   });
 
   // 상세
@@ -127,7 +131,7 @@ for (const c of cfg.categories) {
 <div class="price">${priceRow(p)}</div>${p.options ? `<p class="note">옵션 ${p.options.length}개 · 아래에서 옵션별 가격을 확인하세요</p>` : ''}
 ${opts}${secs}
 ${blogBox(p)}
-<p class="src">카탈로그 2026 가을호(VOL.75) 기준 소비자가입니다. 가격과 구성은 바뀔 수 있으니 주문 전에 확인해 주세요.</p></div></main></div>`
+<p class="src">카탈로그 2026 가을호(VOL.75) 기준 소비자가입니다. 가격과 구성은 바뀔 수 있으니 주문 전에 확인해 주세요.<br>개인 사업자가 운영하는 제품 안내 페이지이며, 암웨이 공식 사이트가 아닙니다.</p></div></main></div>`
     });
   }
   const n = writeSite(c.id, files, c.url);
