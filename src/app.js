@@ -5,7 +5,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 
 // 예전 주소(?p=2696)로 들어오면 새 주소(/p/2696/)로 보냅니다
 const old=new URLSearchParams(location.search).get('p');
-if(old){location.replace('/p/'+encodeURIComponent(old)+'/');return;}
+if(old){location.replace(location.pathname.replace(/\/$/,'')+'/p/'+encodeURIComponent(old)+'/');return;}
 
 function toast(t){const el=$('.toast');if(!el)return;el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),1600)}
 document.addEventListener('click',e=>{const b=e.target.closest('.copy');if(!b)return;e.preventDefault();e.stopPropagation();

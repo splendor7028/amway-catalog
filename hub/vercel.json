@@ -1,8 +1,33 @@
 {
   "cleanUrls": true,
   "trailingSlash": true,
-  "redirects": [],
+  "redirects": [
+    {
+      "source": "/nutrition/p/1019/",
+      "destination": "/food/p/1019/",
+      "permanent": true
+    },
+    {
+      "source": "/nutrition/p/4173/",
+      "destination": "/food/p/4173/",
+      "permanent": true
+    },
+    {
+      "source": "/nutrition/p/1047/",
+      "destination": "/food/p/1047/",
+      "permanent": true
+    }
+  ],
   "headers": [
+    {
+      "source": "/(.*)/img/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
     {
       "source": "/img/(.*)",
       "headers": [

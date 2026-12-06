@@ -1,32 +1,9 @@
 {
-  "cleanUrls": true,
-  "trailingSlash": true,
   "redirects": [
     {
-      "source": "/p/1019/",
-      "destination": "https://amway-catalog-food.vercel.app/p/1019/",
+      "source": "/:path*",
+      "destination": "https://amway-catalog-hub.vercel.app/nutrition/:path*",
       "permanent": true
-    },
-    {
-      "source": "/p/4173/",
-      "destination": "https://amway-catalog-food.vercel.app/p/4173/",
-      "permanent": true
-    },
-    {
-      "source": "/p/1047/",
-      "destination": "https://amway-catalog-food.vercel.app/p/1047/",
-      "permanent": true
-    }
-  ],
-  "headers": [
-    {
-      "source": "/img/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=604800"
-        }
-      ]
     }
   ]
 }

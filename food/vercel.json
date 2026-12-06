@@ -1,16 +1,9 @@
 {
-  "cleanUrls": true,
-  "trailingSlash": true,
-  "redirects": [],
-  "headers": [
+  "redirects": [
     {
-      "source": "/img/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=604800"
-        }
-      ]
+      "source": "/:path*",
+      "destination": "https://amway-catalog-hub.vercel.app/food/:path*",
+      "permanent": true
     }
   ]
 }
