@@ -1,0 +1,18 @@
+# 암웨이 제품 안내 (카탈로그 2026 가을호)
+
+> 암웨이 전 제품 242개를 6개 카테고리로 나눠 소비자가와 함께 정리한 안내 사이트입니다. 암웨이 카탈로그 2026 가을호(VOL.75) 기준 소비자가입니다. 개인 사업자가 운영하는 제품 안내 사이트이며 암웨이 공식 사이트가 아닙니다.
+
+## 카테고리
+- [건강기능식품](https://amway-catalog-nutrition.vercel.app/): 뉴트리라이트 · 종합영양 · 오메가 · 장건강 등 59개, 25,000원~220,000원. 세부 분류: 종합영양, 프로바이오틱스, 비타민·미네랄, 단백질, 기능성 건강, 뉴트리키즈
+- [뷰티](https://amway-catalog-beauty.vercel.app/): 아티스트리 · 스킨케어 · 메이크업 등 81개, 7,000원~384,000원. 세부 분류: 스킨케어, 메이크업, 에센셜 오일
+- [퍼스널케어](https://amway-catalog-personal-care.vercel.app/): 지앤에이치 · 새티니크 · 글리스터 등 40개, 5,500원~1,528,000원. 세부 분류: 헤어&두피케어, 구강케어, 바디케어
+- [홈케어](https://amway-catalog-home-care.vercel.app/): L.O.C · SA8 · 주방·세탁 등 19개, 5,600원~466,000원. 세부 분류: 세제용품, 주방용품
+- [홈리빙](https://amway-catalog-home-living.vercel.app/): 이스프링 · 앳모스피어 · 퀸 쿡웨어 등 21개, 10,100원~1,590,000원. 세부 분류: 마스크·필터, 공기청정기, 정수기
+- [푸드](https://amway-catalog-food.vercel.app/): 바디키 · 단백질 · 간식·음료 등 22개, 13,500원~229,000원. 세부 분류: 바디키, n by 뉴트리라이트, XS
+
+## 구매 방법
+- 회원 구매: https://amway-sponsor-eta.vercel.app/
+- 카카오톡 구매 문의(비회원 포함): https://open.kakao.com/o/s7QIaGVi
+
+## 전체 제품 목록
+- [llms-full.txt](https://amway-catalog-hub.vercel.app/llms-full.txt): 제품명, 카테고리, 소비자가, 상세 페이지 주소

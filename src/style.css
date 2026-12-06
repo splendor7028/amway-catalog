@@ -122,3 +122,10 @@ header.sticky .top{padding-top:14px}
 .list{padding-bottom:24px}
 .nf{padding:56px 16px 160px}.nf-code{font:500 14px "IBM Plex Mono",monospace;color:var(--soft)}.nf h1{font-size:28px;letter-spacing:-.02em;margin:6px 0 10px}.nf p{color:var(--soft);max-width:34ch}.nf-btns{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
 .nf-btns .ask-btn{padding:8px 14px;font-size:14px;display:inline-flex;align-items:center}
+
+.summary{font-size:14px;color:var(--soft);margin:4px 0 14px;line-height:1.6}
+.body .summary{margin-top:28px;padding:12px 14px;background:var(--ct);color:var(--ink)}
+.faq{margin-top:36px}.faq h2{font-size:15px;padding-bottom:6px;border-bottom:1.5px solid var(--ink);margin-bottom:2px}
+.faq details{border-bottom:1px solid var(--line)}.faq summary{cursor:pointer;padding:12px 0;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";color:var(--soft);font-weight:400}.faq details[open] summary::after{content:"−"}
+.faq details p{padding:0 0 14px;color:var(--soft);font-size:14px;line-height:1.6}

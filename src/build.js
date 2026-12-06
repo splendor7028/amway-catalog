@@ -43,6 +43,27 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\
 const REDIRECTS = { nutrition: Object.fromEntries(['1019','4173','1047'].map(id => [`/p/${id}/`, `${(cfg.categories.find(c => c.id === 'food') || {}).url}/p/${id}/`])) };
 const page404 = (color, home) => page({ title: '찾는 제품이 없어요 | 암웨이 제품 안내', desc: '페이지를 찾을 수 없습니다.', url: home, color,
   body: `<div class="wrap"><div class="top"><b>AMWAY 제품 안내</b><a class="r" href="${esc(cfg.hubUrl)}/">← 전체 카테고리</a></div><main class="nf"><p class="nf-code">404</p><h1>찾는 제품이 없어요</h1><p>제품이 다른 카테고리로 옮겨졌거나 판매가 끝났을 수 있어요. 전체 제품에서 다시 찾아보거나 카톡으로 물어보세요.</p><div class="nf-btns"><a class="ask-btn big" href="${esc(cfg.hubUrl)}/">전체 제품 보기</a><a class="ask-btn" href="${esc(cfg.chatUrl)}" target="_blank" rel="noopener">카톡 구매 문의</a></div></main></div>` }).replace('<meta name="robots" content="index,follow">', '<meta name="robots" content="noindex">');
+const SRC_NOTE = '암웨이 카탈로그 2026 가을호(VOL.75) 기준 소비자가입니다. 개인 사업자가 운영하는 제품 안내 사이트이며 암웨이 공식 사이트가 아닙니다.';
+const priceRange = ps => { const v = ps.map(p => p.price).filter(Boolean); return v.length ? `${won(Math.min(...v))}~${won(Math.max(...v))}` : ''; };
+const LLMS = {};
+{
+  const all = cfg.categories.flatMap(c => data[c.id].products.map(p => ({ c, p })));
+  LLMS.hub = {
+    short: `# 암웨이 제품 안내 (카탈로그 2026 가을호)\n\n> 암웨이 전 제품 ${all.length}개를 6개 카테고리로 나눠 소비자가와 함께 정리한 안내 사이트입니다. ${SRC_NOTE}\n\n## 카테고리\n${cfg.categories.map(c => `- [${c.name}](${c.url}/): ${c.brands} 등 ${data[c.id].products.length}개, ${priceRange(data[c.id].products)}. 세부 분류: ${data[c.id].subs.join(', ')}`).join('\n')}\n\n## 구매 방법\n- 회원 구매: ${cfg.orderUrl}\n- 카카오톡 구매 문의(비회원 포함): ${cfg.chatUrl}\n\n## 전체 제품 목록\n- [llms-full.txt](${cfg.hubUrl}/llms-full.txt): 제품명, 카테고리, 소비자가, 상세 페이지 주소\n`,
+    full: `# 암웨이 전 제품 목록 (카탈로그 2026 가을호 기준 소비자가)\n\n${SRC_NOTE}\n\n${cfg.categories.map(c => `## ${c.name} (${c.url}/)\n${data[c.id].products.map(p => `- ${p.name} | ${p.sub} | ${won(p.price)}${p.size ? ' | ' + p.size : ''}${p.desc ? ' | ' + p.desc : ''} | ${c.url}/p/${p.id}/`).join('\n')}`).join('\n\n')}\n`
+  };
+  for (const c of cfg.categories) {
+    const D = data[c.id];
+    LLMS[c.id] = { short: `# 암웨이 ${c.name} 제품 가격 (카탈로그 2026 가을호)\n\n> ${c.brands} 등 암웨이 ${c.name} ${D.products.length}개 제품의 소비자가 안내입니다(${priceRange(D.products)}). ${SRC_NOTE}\n\n${D.subs.map(sub => `## ${sub}\n${D.products.filter(p => p.sub === sub).map(p => `- [${p.name}](${c.url}/p/${p.id}/): ${won(p.price)}${p.desc ? ' — ' + p.desc : ''}`).join('\n')}`).join('\n\n')}\n\n## 다른 카테고리\n- [전체 카테고리](${cfg.hubUrl}/)\n- 구매 문의: ${cfg.chatUrl}\n` };
+  }
+}
+const FAQ = (total) => [
+  ['암웨이 카탈로그 2026 가을호 제품 가격은 어디서 볼 수 있나요?', `이 사이트에서 암웨이 카탈로그 2026 가을호(VOL.75) 기준 ${total}개 제품의 소비자가를 건강기능식품, 뷰티, 퍼스널케어, 홈케어, 홈리빙, 푸드 6개 카테고리로 나눠 볼 수 있습니다.`],
+  ['암웨이 제품은 어떤 카테고리로 나뉘나요?', cfg.categories.map(c => `${c.name}(${c.brands})`).join(', ') + '로 나뉩니다.'],
+  ['암웨이 회원이 아니어도 제품을 살 수 있나요?', '네. 회원이 아니어도 카카오톡 오픈채팅으로 구매 문의를 하시면 안내해 드립니다. 회원은 회원 구매 페이지에서 바로 주문할 수 있습니다.'],
+  ['뉴트리라이트 제품은 몇 가지가 있나요?', `건강기능식품 카테고리에서 종합영양, 프로바이오틱스, 비타민·미네랄, 단백질, 기능성 건강, 뉴트리키즈 등 ${data.nutrition ? data.nutrition.products.length : ''}개 제품을 볼 수 있습니다.`],
+  ['가격은 정확한가요?', '암웨이 카탈로그 2026 가을호(VOL.75)에 적힌 소비자가 기준입니다. 가격과 구성은 바뀔 수 있으니 구매 전에 문의해 주세요.']
+];
 function writeSite(dir, files, siteUrl) {
   const d = path.join(R, dir);
   fs.rmSync(path.join(d, 'p'), { recursive: true, force: true });
@@ -56,7 +77,9 @@ function writeSite(dir, files, siteUrl) {
   // 검색엔진용 파일
   const urls = Object.keys(files).filter(f => f.endsWith('index.html')).map(f => siteUrl + '/' + f.replace(/index\.html$/, ''));
   fs.writeFileSync(path.join(d, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${esc(u)}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
-  fs.writeFileSync(path.join(d, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`);
+  const bots = ['Yeti', 'Googlebot', 'Bingbot', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'CCBot'];
+  fs.writeFileSync(path.join(d, 'robots.txt'), `# 검색엔진과 AI 검색 모두 수집을 허용합니다\n${bots.map(b => `User-agent: ${b}\nAllow: /\n`).join('\n')}\nUser-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`);
+  if (LLMS[dir]) { fs.writeFileSync(path.join(d, 'llms.txt'), LLMS[dir].short); if (LLMS[dir].full) fs.writeFileSync(path.join(d, 'llms-full.txt'), LLMS[dir].full); }
   fs.writeFileSync(path.join(d, '404.html'), page404(dir === 'hub' ? '#1d2a22' : (cfg.categories.find(c => c.id === dir) || {}).color || '#1d2a22', siteUrl + '/'));
   fs.writeFileSync(path.join(d, 'vercel.json'), JSON.stringify({ cleanUrls: true, trailingSlash: true, redirects: Object.entries(REDIRECTS[dir] || {}).map(([source, destination]) => ({ source, destination, permanent: true })), headers: [{ source: '/img/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800' }] }] }, null, 2));
   return urls.length;
@@ -80,12 +103,17 @@ const hubTop = `<div class="top"><b>AMWAY 제품 안내</b><span class="r">${cfg
   const body = `<div class="wrap">${hubTop}<main class="hub"><h1>필요한 제품을<br>가격까지 한 번에</h1><p class="lead">카테고리를 고르거나 제품명으로 찾아보세요. 전체 ${total}개 제품.</p>
 <input id="q" class="search" type="search" placeholder="제품명으로 검색" aria-label="제품 검색" autocomplete="off">
 <div id="out">${cats}</div>
+<section class="faq"><h2>자주 묻는 질문</h2>${FAQ(total).map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
 <p class="about">암웨이 카탈로그(카다로그) 2026 가을호(VOL.75)를 기준으로 뉴트리라이트, 아티스트리, 지앤에이치, 이스프링 등 전 제품의 소비자가를 카테고리별로 정리했습니다. 개인이 운영하는 제품 안내 페이지이며, 가격과 구성은 바뀔 수 있으니 구매 전에 문의해 주세요.</p></main></div><script>window.HUB=${JSON.stringify(hub).replace(/</g, '\\u003c')}</script>`;
   const n = writeSite('hub', {
     'index.html': page({
       title: '암웨이 카탈로그 2026 가을호 | 전 제품 가격 한눈에', desc: `암웨이 카탈로그 2026 가을호 기준 뉴트리라이트, 아티스트리, 지앤에이치, 이스프링 등 ${total}개 제품 가격을 카테고리별로 정리했습니다.`,
       url: cfg.hubUrl + '/', image: cfg.hubUrl + '/img/og-a.jpg', color: '#1d2a22', verify: V.hub, body,
-      ld: { '@context': 'https://schema.org', '@type': 'WebSite', name: '암웨이 제품 안내', url: cfg.hubUrl + '/' }
+      ld: { '@context': 'https://schema.org', '@graph': [
+        { '@type': 'WebSite', name: '암웨이 제품 안내', alternateName: ['암웨이 카탈로그', '암웨이 카다로그'], url: cfg.hubUrl + '/', inLanguage: 'ko', description: `암웨이 카탈로그 2026 가을호 기준 ${total}개 제품 가격 안내` },
+        { '@type': 'ItemList', name: '암웨이 제품 카테고리', itemListElement: cfg.categories.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: c.url + '/' })) },
+        { '@type': 'FAQPage', mainEntity: FAQ(total).map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }
+      ] }
     })
   }, cfg.hubUrl);
   console.log('hub', n, 'pages');
@@ -105,8 +133,12 @@ for (const c of cfg.categories) {
     title: `${c.name} 제품 가격 | 암웨이 카탈로그 2026 가을호`,
     desc: `암웨이 카탈로그 2026 가을호 기준 ${c.brands} 등 ${c.name} ${D.products.length}개 제품 가격을 한 번에 확인하세요.`,
     url: c.url + '/', image: `${c.url}/img/og-cat.jpg`, color: c.color, verify: V[c.id], extraHead: style,
-    ld: { '@context': 'https://schema.org', '@type': 'ItemList', name: c.name, itemListElement: D.products.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${c.url}/p/${p.id}/`, name: p.name })) },
-    body: `<div class="wrap">${head}<div class="intro"><h1>${esc(c.name)}</h1><p>${esc(c.brands)} · ${D.products.length}개</p><input id="q" class="search" type="search" placeholder="제품명으로 검색" aria-label="제품 검색" autocomplete="off"></div>
+    ld: { '@context': 'https://schema.org', '@graph': [
+      { '@type': 'CollectionPage', name: `암웨이 ${c.name} 제품 가격`, url: c.url + '/', inLanguage: 'ko', description: `암웨이 카탈로그 2026 가을호 기준 ${c.name} ${D.products.length}개 제품 소비자가(${priceRange(D.products)})`, isPartOf: { '@type': 'WebSite', name: '암웨이 제품 안내', url: cfg.hubUrl + '/' } },
+      { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: '전체', item: cfg.hubUrl + '/' }, { '@type': 'ListItem', position: 2, name: c.name, item: c.url + '/' }] },
+      { '@type': 'ItemList', name: c.name, itemListElement: D.products.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${c.url}/p/${p.id}/`, name: p.name })) }
+    ] },
+    body: `<div class="wrap">${head}<div class="intro"><h1>${esc(c.name)}</h1><p>${esc(c.brands)} · ${D.products.length}개</p><p class="summary">암웨이 ${esc(c.name)} 제품 ${D.products.length}개를 ${esc(D.subs.join(', '))}로 나눠 정리했어요. 카탈로그 2026 가을호 기준 소비자가는 ${esc(priceRange(D.products))}입니다.</p><input id="q" class="search" type="search" placeholder="제품명으로 검색" aria-label="제품 검색" autocomplete="off"></div>
 <div class="chips" role="group" aria-label="세부 분류">${['전체', ...D.subs].map((s, i) => `<button type="button" aria-pressed="${i === 0}" data-sub="${esc(s)}">${esc(s)}</button>`).join('')}</div>
 <div class="list" id="list">${cards}<p class="empty" id="empty" hidden>찾는 제품이 없어요. 카톡 구매 문의로 물어보세요.</p></div><p class="src list-src">카탈로그 2026 가을호(VOL.75) 기준 소비자가 · 개인 사업자가 운영하는 제품 안내 페이지이며, 암웨이 공식 사이트가 아닙니다.</p></div>`
   });
@@ -120,16 +152,19 @@ for (const c of cfg.categories) {
     files[`p/${p.id}/index.html`] = page({
       title: `${p.name} 가격 | ${c.name}`, desc, url, image: `${c.url}/img/og/${p.id}.jpg`, color: c.color, verify: V[c.id], extraHead: style,
       ld: {
-        '@context': 'https://schema.org', '@type': 'Product', name: p.name, sku: p.code, mpn: p.sku, category: `${c.name} > ${p.sub}`,
-        ...(p.desc ? { description: p.desc } : {}), ...(p.image ? { image: abs(p) } : {}),
-        offers: { '@type': 'Offer', priceCurrency: 'KRW', price: p.price, url }
-      },
+        '@context': 'https://schema.org', '@graph': [
+        { '@type': 'Product', name: p.name, sku: p.code, mpn: p.sku, brand: { '@type': 'Brand', name: 'Amway' }, category: `${c.name} > ${p.sub}`,
+          ...(p.desc ? { description: p.desc } : {}), ...(p.image ? { image: abs(p) } : {}),
+          offers: p.options ? { '@type': 'AggregateOffer', priceCurrency: 'KRW', lowPrice: Math.min(...p.options.map(o => o.price)), highPrice: Math.max(...p.options.map(o => o.price)), offerCount: p.options.length, url } : { '@type': 'Offer', priceCurrency: 'KRW', price: p.price, url } },
+        { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: '전체', item: cfg.hubUrl + '/' }, { '@type': 'ListItem', position: 2, name: c.name, item: c.url + '/' }, { '@type': 'ListItem', position: 3, name: p.name, item: url }] }
+      ] },
       body: `<div class="wrap"><header class="sticky"><div class="top"><b>AMWAY 제품 안내</b><a class="r" href="/">← ${esc(c.name)}</a></div></header>
 <main class="dt"><div class="hero">${pic(p, true)}</div><div class="body">
 <nav class="crumb" aria-label="위치"><a href="${esc(cfg.hubUrl)}/">전체</a> › <a href="/">${esc(c.name)}</a> › ${esc(p.sub)}</nav>
 <p class="d">${esc(p.desc)}</p><h1>${esc(p.name)}</h1>${codes(p)}
 <div class="price">${priceRow(p)}</div>${p.options ? `<p class="note">옵션 ${p.options.length}개 · 아래에서 옵션별 가격을 확인하세요</p>` : ''}
 ${opts}${secs}
+<p class="summary">${esc(p.name)}은(는) 암웨이 ${esc(c.name)} › ${esc(p.sub)} 제품이에요. 카탈로그 2026 가을호 기준 소비자가는 ${p.options ? esc(priceRange(p.options)) + `(옵션 ${p.options.length}개)` : esc(won(p.price))}${p.size && !p.options ? `, 용량은 ${esc(p.size)}` : ''}입니다.</p>
 ${blogBox(p)}
 <p class="src">카탈로그 2026 가을호(VOL.75) 기준 소비자가입니다. 가격과 구성은 바뀔 수 있으니 주문 전에 확인해 주세요.<br>개인 사업자가 운영하는 제품 안내 페이지이며, 암웨이 공식 사이트가 아닙니다.</p></div></main></div>`
     });
