@@ -219,18 +219,18 @@
 - 엣모스피어 드라이브 필터 | 마스크·필터 | 102,000원 | 차량용 엣모스피어 드라이브 교체 필터 | https://amway-catalog-hub.vercel.app/home-living/p/1478/
 - 엣모스피어 스카이 탈취 필터 | 마스크·필터 | 127,000원 | 엣모스피어 스카이 교체용 탈취 필터 | https://amway-catalog-hub.vercel.app/home-living/p/2440/
 - 엣모스피어 블루 | 공기청정기 | 896,000원 | 엣모스피어 블루 공기청정기 | https://amway-catalog-hub.vercel.app/home-living/p/3543/
-- 엣모스피어 블루 일체형 필터 | 공기청정기 | 165,000원 | 엣모스피어 블루 교체용 일체형 필터 | https://amway-catalog-hub.vercel.app/home-living/p/3399/
-- 이스프링 정수기(퍼싯) | 공기청정기 | 1,528,000원 | 싱크대에 따로 설치하는 퍼싯형 정수기 | https://amway-catalog-hub.vercel.app/home-living/p/3686/
-- 이스프링 정수기 퍼싯 키트 | 공기청정기 | 60,000원 | 퍼싯형 정수기 설치용 키트 | https://amway-catalog-hub.vercel.app/home-living/p/3698/
-- 이스프링 정수기(구형) 필터 카트리지 | 공기청정기 | 272,000원 | 구형 이스프링 정수기 교체 필터 | https://amway-catalog-hub.vercel.app/home-living/p/5109/
-- 이스프링 정수기 전환기 키트 | 공기청정기 | 56,700원 | 전환기형 정수기 설치용 키트 | https://amway-catalog-hub.vercel.app/home-living/p/3697/
-- 이스프링 정수기 3중 필터 카트리지 | 공기청정기 | 272,000원 | 이스프링 정수기 교체용 3중 필터 | https://amway-catalog-hub.vercel.app/home-living/p/3688/
-- 이스프링 정수기(전환기) | 공기청정기 | 1,488,000원 | 수도꼭지에 바로 연결하는 전환기형 정수기 | https://amway-catalog-hub.vercel.app/home-living/p/3684/
-- 이스프링 물병 | 공기청정기 | 10,100원 | 600 ml | 600ml·1700ml 이스프링 물병 | https://amway-catalog-hub.vercel.app/home-living/p/5287/
-- 이스프링 정수기 프리 필터 | 공기청정기 | 15,000원 | 이스프링 정수기용 프리 필터 | https://amway-catalog-hub.vercel.app/home-living/p/3689/
-- 옵티미스트 | 정수기 | 450,000원 | 엣모스피어 옵티미스트 | https://amway-catalog-hub.vercel.app/home-living/p/3909/
-- 워셔블 필터 | 정수기 | 50,000원 | 물로 씻어 다시 쓰는 워셔블 필터 | https://amway-catalog-hub.vercel.app/home-living/p/3910/
-- 리플렉서 1699 | 정수기 | 989,000원 | 퇴근 후 집에서 쓰는 발 마사지기 | https://amway-catalog-hub.vercel.app/home-living/p/3050/
+- 엣모스피어 블루 일체형 필터 | 마스크·필터 | 165,000원 | 엣모스피어 블루 교체용 일체형 필터 | https://amway-catalog-hub.vercel.app/home-living/p/3399/
+- 이스프링 정수기(퍼싯) | 정수기 | 1,528,000원 | 싱크대에 따로 설치하는 퍼싯형 정수기 | https://amway-catalog-hub.vercel.app/home-living/p/3686/
+- 이스프링 정수기 퍼싯 키트 | 정수기 | 60,000원 | 퍼싯형 정수기 설치용 키트 | https://amway-catalog-hub.vercel.app/home-living/p/3698/
+- 이스프링 정수기(구형) 필터 카트리지 | 정수기 | 272,000원 | 구형 이스프링 정수기 교체 필터 | https://amway-catalog-hub.vercel.app/home-living/p/5109/
+- 이스프링 정수기 전환기 키트 | 정수기 | 56,700원 | 전환기형 정수기 설치용 키트 | https://amway-catalog-hub.vercel.app/home-living/p/3697/
+- 이스프링 정수기 3중 필터 카트리지 | 정수기 | 272,000원 | 이스프링 정수기 교체용 3중 필터 | https://amway-catalog-hub.vercel.app/home-living/p/3688/
+- 이스프링 정수기(전환기) | 정수기 | 1,488,000원 | 수도꼭지에 바로 연결하는 전환기형 정수기 | https://amway-catalog-hub.vercel.app/home-living/p/3684/
+- 이스프링 물병 | 정수기 | 10,100원 | 600 ml | 600ml·1700ml 이스프링 물병 | https://amway-catalog-hub.vercel.app/home-living/p/5287/
+- 이스프링 정수기 프리 필터 | 정수기 | 15,000원 | 이스프링 정수기용 프리 필터 | https://amway-catalog-hub.vercel.app/home-living/p/3689/
+- 옵티미스트 | 공기청정기 | 450,000원 | 엣모스피어 옵티미스트 | https://amway-catalog-hub.vercel.app/home-living/p/3909/
+- 워셔블 필터 | 마스크·필터 | 50,000원 | 물로 씻어 다시 쓰는 워셔블 필터 | https://amway-catalog-hub.vercel.app/home-living/p/3910/
+- 리플렉서 1699 | 건강기기 | 989,000원 | 퇴근 후 집에서 쓰는 발 마사지기 | https://amway-catalog-hub.vercel.app/home-living/p/3050/
 
 ## 푸드 (https://amway-catalog-hub.vercel.app/food/)
 - 바디키 칼로리바 | 바디키 | 36,000원 | 영양은 탄탄하게, 체중조절은 건강하게 | https://amway-catalog-hub.vercel.app/food/p/1019/

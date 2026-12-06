@@ -7,7 +7,7 @@
 - [뷰티](https://amway-catalog-hub.vercel.app/beauty/): 아티스트리 · 스킨케어 · 메이크업 등 81개, 7,000원~384,000원. 세부 분류: 스킨케어, 메이크업, 에센셜 오일
 - [퍼스널케어](https://amway-catalog-hub.vercel.app/personal-care/): 지앤에이치 · 새티니크 · 글리스터 등 40개, 5,500원~1,528,000원. 세부 분류: 헤어&두피케어, 구강케어, 바디케어
 - [홈케어](https://amway-catalog-hub.vercel.app/home-care/): L.O.C · SA8 · 주방·세탁 등 19개, 5,600원~466,000원. 세부 분류: 세제용품, 주방용품
-- [홈리빙](https://amway-catalog-hub.vercel.app/home-living/): 이스프링 · 앳모스피어 · 퀸 쿡웨어 등 21개, 10,100원~1,590,000원. 세부 분류: 마스크·필터, 공기청정기, 정수기
+- [홈리빙](https://amway-catalog-hub.vercel.app/home-living/): 이스프링 · 앳모스피어 · 퀸 쿡웨어 등 21개, 10,100원~1,590,000원. 세부 분류: 공기청정기, 마스크·필터, 정수기, 건강기기
 - [푸드](https://amway-catalog-hub.vercel.app/food/): 바디키 · 단백질 · 간식·음료 등 22개, 13,500원~229,000원. 세부 분류: 바디키, n by 뉴트리라이트, XS
 
 ## 구매 방법

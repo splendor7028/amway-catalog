@@ -52,7 +52,13 @@ H=re.compile(r'[가-힣]')
 def clean(s): return re.sub(r'[\x00-\x1f​-‍﻿]','',s).strip()
 def join_wrap(s): return s
 SUBMAP={'에센셜오일':'에센셜 오일','뉴트리라이트제품맵':'종합영양','ＸＳ':'XS','엔바이뉴트리라이트':'n by 뉴트리라이트','기능성':'기능성 건강','비타민·무기질':'비타민·미네랄'}
+def hl_sub(n):
+    if '이스프링' in n: return '정수기'
+    if '리플렉서' in n: return '건강기기'
+    if 'KF94' in n or '필터' in n: return '마스크·필터'
+    return '공기청정기'
 def fixsub(o):
+    if o['cat']=='home-living': return hl_sub(clean(o['name']))
     s=SUBMAP.get(o['sub'],o['sub'])
     if o['cat']=='food' and 70<=o['page']<=79: return '바디키'
     if o['page']==165: o['cat']='beauty'; return '에센셜 오일'
